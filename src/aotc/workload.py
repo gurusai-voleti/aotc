@@ -113,7 +113,7 @@ class WorkloadTask(abc.ABC):
           continue
         print(f"Exporting {f} to GCS {artifact_config.gcs_dir}")
         subprocess.run(
-            f'gsutil -m cp -r "{local_path}" "{artifact_config.gcs_dir}/"',
+            f'gcloud storage cp --recursive "{local_path}" "{artifact_config.gcs_dir}/"',
             check=False,
             shell=True,
         )
